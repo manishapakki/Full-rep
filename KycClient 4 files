@@ -1,0 +1,80 @@
+// File: IKycClients.cs
+namespace Core.DataModels.ClientModel.KycClients
+{
+    public interface IKycClients
+    {
+        public IKycClient AdditionalClient { get; set; }
+        public IKycClient CorporateWithBusinessIdClient { get; set; }
+        public IKycClient PrimaryClient { get; set; }
+    }
+}
+ 
+// File: IKycClients.cs
+namespace Core.DataModels.ClientModel.KycClients
+{
+    public class KycClients : IKycClients
+    {
+        public IKycClient AdditionalClient { get; set; }
+        public IKycClient CorporateWithBusinessIdClient { get; set; }
+        public IKycClient PrimaryClient { get; set; }
+    }
+}
+ 
+// File: IKycClient.cs
+using Core.DataModels.ClientModel.Resources;
+using Newtonsoft.Json;
+using System.Collections.Generic;
+using System.Linq;
+ 
+namespace Core.DataModels.ClientModel
+{
+    public interface IKycClient
+    {
+        [JsonProperty("altAddress")]
+        public List<AlternativeAddress> AlternativeAddress { get; set; }
+        [JsonProperty("birthcountry")]
+        public string BirthCountry { get; set; }
+        [JsonProperty("birthDate")]
+        public string BirthDate { get; set; }
+        [JsonProperty("businessId")]
+        public string BusinessId { get; set; }
+        [JsonProperty("ccmPartyIdentifiers")]
+        public List<CcmPartyIdentifiers> CcmPartyIdentifiers { get; set; }
+        [JsonProperty("cddDate")]
+        public string CddDate { get; set; }
+        [JsonProperty("cddIsOverseasEmployee")]
+        public string CddIsOverseasEmployee { get; set; }
+        [JsonProperty("citizenship")]
+        // ... (rest of the interface members not fully visible)
+    }
+}
+ 
+// File: KycClient.cs
+using Core.DataModels.ClientModel.Resources;
+using Core.Helpers.Reflection; // Added based on full view
+using Newtonsoft.Json;
+using System.Collections.Generic;
+using System.Linq;
+ 
+namespace Core.DataModels.ClientModel
+{
+    [JsonObject("kycObject")]
+    public class KycClient : IKycClient
+    {
+        [JsonProperty("altAddress")]
+        public List<AlternativeAddress> AlternativeAddress { get; set; }
+        public string BirthCountry { get; set; } // Note: JsonProperty attribute is visible in the interface, but not here
+        [JsonProperty("birthDate")]
+        public string BirthDate { get; set; }
+        [JsonProperty("businessId")] // Line 22 is highlighted in the image
+        public string BusinessId { get; set; }
+        [JsonProperty("ccmPartyIdentifiers")]
+        public List<CcmPartyIdentifiers> CcmPartyIdentifiers { get; set; }
+        [JsonProperty("cddDate")]
+        public string CddDate { get; set; }
+        [JsonProperty("cddIsOverseasEmployee")]
+        public string CddIsOverseasEmployee { get; set; }
+        // ... (rest of the class members not fully visible)
+    }
+}
+ 
